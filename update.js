@@ -1,44 +1,47 @@
-/* 摩斯盒子 · 更新清单（JS 包裹版）
- * 为什么不是纯 JSON：SPS 是 IIS 静态页，实测响应头没有 Access-Control-Allow-Origin，
- * file:// 或跨域页面的 XHR 会被 CORS 静默拦掉；而 script 标签加载不受 CORS 限制。
- * 因此把清单写成一条赋值语句：网页层用 script 加载直接拿到对象，
- * 原生端从 MBX_MANIFEST 标记之后截取 JSON 子串解析。
- * 部署时原样上传，一个文件两端共用，只占一个站点位。
+/* 摩斯盒子 · 更新清单（JS 包裹版）v1.3.37 · 直下版
+ * 下载地址用 v1.3.32 标签路径：v1.3.37 只有 tag、没有 release，/download/v1.3.37/ 实测 404。
+ * 为什么不是纯 JSON：SPS 是 IIS 静态页，响应头没有 Access-Control-Allow-Origin，
+ * file:// 或跨域页面的 XHR 会被 CORS 静默拦掉；script 标签加载不受此限制。
+ * 网页层用 script 加载直接拿到对象，原生端从 MBX_MANIFEST 标记之后截取 JSON 子串解析。
+ * 下载地址指向 GitHub Releases 直链，点「去下载」直接由浏览器下载，不经网盘中转。
+ * 主源 h9anw/i.html 与备源 main/update.js 必须同版本同字段，发版时两处同改；
+ * 主源会被托管方追加广告脚本并改写换行，校验时比对 MBX_MANIFEST 对象，不比整文件字节。
  */
 window.MBX_MANIFEST = {
   "schema": 1,
-  "generatedAt": "2026-12-06T08:57:00Z",
+  "generatedAt": "2026-12-06T13:40:00Z",
   "android": {
     "package": "com.morsebox.translator",
-    "versionName": "1.3.32",
-    "versionCode": 10332,
+    "versionName": "1.3.37",
+    "versionCode": 10337,
     "minSupportedVersionCode": 10301,
-    "releasedAt": "2026-12-05",
-    "sizeBytes": 656805,
-    "sha256": "37be7bac49d7a6cf3b10ed5a50f56e574fbec53604ab13b772bf7333162e434c",
+    "releasedAt": "2026-12-06",
+    "sizeBytes": 669093,
+    "sha256": "a821830aefafcafa4b8cbb2d9d01b1a8d1c2e65066f7c9cb04c95040e0c5236d",
     "notes": [
-      "修复部分老旧设备上功能与图像显示异常的问题",
-      "翻译与摩斯码转换稳定性优化"
+      "支持应用内检查更新：启动时自动查一次，设置里也能手动查",
+      "修复老设备上启动页浮层、亮度滑块、收起卡片等界面偏差",
+      "电脑端显示备份真实路径，外设键盘可直接发报"
     ],
     "downloads": {
-      "primary": "https://pan.quark.cn/s/024aaf232a92",
-      "direct": "https://github.com/yinshuanglin/morsebox-feedback/releases/download/v1.3.32/MorseBox-1.3.32.apk"
+      "primary": "https://github.com/yinshuanglin/morsebox-feedback/releases/download/v1.3.32/MorseBox-1.3.37.apk",
+      "direct": "https://github.com/yinshuanglin/morsebox-feedback/releases/download/v1.3.32/MorseBox-1.3.37.apk"
     }
   },
   "windows": {
-    "versionName": "1.3.32",
-    "versionCode": 10332,
+    "versionName": "1.3.37",
+    "versionCode": 10337,
     "minSupportedVersionCode": 10301,
-    "releasedAt": "2026-12-05",
-    "sizeBytes": 1875744,
-    "sha256": "60173596a758c2bd9945eeb382705c44b42000a8d9fdab6728eadb468a23639d",
+    "releasedAt": "2026-12-06",
+    "sizeBytes": 1911412,
+    "sha256": "fbb0d62d72bf544dca1ab9fa4ca1ee7cea81637a32830902bbbed29cfea53a3a",
     "notes": [
-      "绿色版免安装，解压即用",
-      "字体与触摸板缩放适配"
+      "显示备份真实路径，可打开文件夹 / 另存为 / 从文件导入",
+      "与手机端同一份检查更新逻辑"
     ],
     "downloads": {
-      "primary": "https://github.com/yinshuanglin/morsebox-feedback/releases/download/v1.3.32/MorseBox-Windows-1.3.32.exe",
-      "mirror": "https://pan.quark.cn/s/024aaf232a92"
+      "primary": "https://github.com/yinshuanglin/morsebox-feedback/releases/download/v1.3.32/MorseBox-Windows-1.3.37.exe",
+      "mirror": "https://pan.quark.cn/s/20eb7d93b8e8"
     }
   }
 };
