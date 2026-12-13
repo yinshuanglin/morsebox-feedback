@@ -45,3 +45,6 @@ window.MBX_MANIFEST = {
     }
   }
 };
+
+window.MBX_SIG = "pmTVUm7Euf-ONHc5J5p942sNpsL7nu9GPeeMT7Frm-ebDU9qYWkjtwmfh9Ss5PmGx3RfndC7BKAovuLPiG4IUQ";
+window.MBX_KEYID = "mbx-20261213";
